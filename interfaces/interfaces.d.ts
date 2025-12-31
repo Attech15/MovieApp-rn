@@ -1,4 +1,4 @@
-interface Movie {
+ export interface Movie {
   id: number;
   title: string;
   adult: boolean;
@@ -8,14 +8,14 @@ interface Movie {
   original_title: string;
   overview: string;
   popularity: number;
-  poster_path: string;
+  poster_path: string | null;
   release_date: string;
   video: boolean;
   vote_average: number;
   vote_count: number;
 }
 
-interface TrendingMovie {
+export interface TrendingMovie {
   searchTerm: string;
   movie_id: number;
   title: string;
@@ -23,7 +23,7 @@ interface TrendingMovie {
   poster_url: string;
 }
 
-interface MovieDetails {
+export interface MovieDetails {
   adult: boolean;
   backdrop_path: string | null;
   belongs_to_collection: {
@@ -71,7 +71,7 @@ interface MovieDetails {
   vote_count: number;
 }
 
-interface TrendingCardProps {
+export interface TrendingCardProps {
   movie: TrendingMovie;
   index: number;
 }
