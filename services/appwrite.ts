@@ -58,10 +58,14 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
 export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined> => {
   try {
     // 5. listRows with standard ordering queries
-    const result = await tables.listRows(DATABASE_ID, TABLE_ID, [
-      Query.limit(5),
-      Query.orderDesc("count"),
-    ]);
+    const result = await tables.listRows({
+      databaseId: DATABASE_ID,
+      tableId: TABLE_ID,
+      queries: [
+        Query.limit(5),
+        Query.orderDesc("count"),
+      ],
+    });
 
     // In the new SDK, results are under .rows instead of .documents
     return result.rows as unknown as TrendingMovie[];
@@ -70,3 +74,4 @@ export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined> 
     return undefined;
   }
 };
+
